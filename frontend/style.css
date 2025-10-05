@@ -1,0 +1,115 @@
+/* --- Global Enhancements --- */
+:root {
+    --spacing: 1.25rem;
+}
+
+body {
+    padding-bottom: 4rem;
+}
+
+main > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+main > article {
+    margin-bottom: var(--spacing);
+}
+
+/* --- Components --- */
+article {
+    padding: var(--spacing);
+}
+
+.separator {
+    text-align: center;
+    font-weight: 500;
+    margin: 0.5rem 0;
+    color: var(--muted-color);
+}
+
+.qr-container {
+    text-align: center;
+    margin-top: 1.5rem;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#qrCode {
+    max-width: 250px;
+    border: 4px solid var(--card-border-color);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    background-color: white;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing);
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    margin-bottom: var(--spacing);
+}
+
+.results-header h3 { margin: 0; }
+.results-header button { margin-left: var(--spacing); white-space: nowrap; }
+
+/* --- Live Results Styling --- */
+#liveResults {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: var(--code-background-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}
+
+.result-item {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+.result-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.result-item.success { color: var(--pico-color-green-550); }
+.result-item.error { color: var(--pico-color-red-600); }
+.result-item.done {
+    font-weight: bold;
+    color: var(--pico-color-indigo-500);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* --- Status Boxes --- */
+.status-box {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    display: none;
+}
+.status-box.info {
+    display: block;
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.status-box.success {
+    display: block;
+    --primary: var(--pico-color-green-500);
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.status-box.error {
+    display: block;
+    --primary: var(--pico-color-red-600);
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+}
